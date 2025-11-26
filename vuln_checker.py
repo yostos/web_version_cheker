@@ -55,9 +55,11 @@ REQUEST_TIMEOUT = 30
 USER_AGENT = "VulnChecker/1.0 (Security Audit Tool)"
 
 
-# jQuery/jQuery UI の決め打ち脆弱性データベース
-# 参考: https://tane-creative.co.jp/column/6133/
-# 参考: https://tane-creative.co.jp/column/8427/
+# jQuery/jQuery UI/WordPress/WP-Slimstat の決め打ち脆弱性データベース
+# 参考: https://tane-creative.co.jp/column/6133/ (jQuery)
+# 参考: https://tane-creative.co.jp/column/8427/ (jQuery UI)
+# 参考: https://tane-creative.co.jp/column/6335/ (WordPress)
+# 参考: CVE-2024-9548, CVE-2023-4598, CVE-2023-4597 (WP-Slimstat)
 JQUERY_VULNS = {
     "jquery": [
         {
@@ -137,6 +139,234 @@ JQUERY_VULNS = {
             "description": "本番環境での使用は非推奨。jQuery本体を最新版にアップデートすることを推奨"
         },
     ],
+    "wordpress": [
+        {
+            "id": "CVE-2025-58674",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.4,
+            "affected_versions": "< 6.8.3, < 6.7.4, < 6.6.4, < 6.5.7, < 6.4.7, < 6.3.7, < 6.2.8, < 6.1.9, < 6.0.11, < 5.9.12, < 5.8.12, < 5.7.14, < 5.6.16, < 5.5.17, < 5.4.18, < 5.3.20, < 5.2.23, < 5.1.21, < 5.0.24, < 4.9.28, < 4.8.27, < 4.7.31",
+            "fixed_version": "6.8.3",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2025-58246",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 4.3,
+            "affected_versions": "< 6.8.3, < 6.7.4, < 6.6.4, < 6.5.7, < 6.4.7, < 6.3.7, < 6.2.8, < 6.1.9, < 6.0.11, < 5.9.12, < 5.8.12, < 5.7.14, < 5.6.16, < 5.5.17, < 5.4.18, < 5.3.20, < 5.2.23, < 5.1.21, < 5.0.24, < 4.9.28, < 4.8.27, < 4.7.31",
+            "fixed_version": "6.8.3",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2024-32111",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 4.3,
+            "affected_versions": "< 6.5.5, < 6.4.5, < 6.3.5, < 6.2.6, < 6.1.7, < 6.0.9, < 5.9.10, < 5.8.10, < 5.7.12, < 5.6.14, < 5.5.15, < 5.4.16, < 5.3.18, < 5.2.21, < 5.1.19, < 5.0.22, < 4.9.26, < 4.8.25, < 4.7.29, < 4.6.29, < 4.5.32, < 4.4.33, < 4.3.34, < 4.2.38, < 4.1.41",
+            "fixed_version": "6.5.5",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2024-31211",
+            "title": "WordPress 緊急脆弱性",
+            "cvss_score": 9.8,
+            "affected_versions": "6.4 - 6.4.1",
+            "fixed_version": "6.4.2",
+            "description": "緊急の脆弱性"
+        },
+        {
+            "id": "CVE-2024-31111",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.4,
+            "affected_versions": "< 6.5.5, < 6.4.5, < 6.3.5, < 6.2.6, < 6.1.7, < 6.0.9, < 5.9.10",
+            "fixed_version": "6.5.5",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2024-6307",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.4,
+            "affected_versions": "< 6.5.5, < 6.4.5, < 6.3.5, < 6.2.6, < 6.1.7, < 6.0.9, < 5.9.10",
+            "fixed_version": "6.5.5",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2024-4439",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 7.2,
+            "affected_versions": "< 6.5.2, < 6.4.4, < 6.3.4, < 6.2.5, < 6.1.6, < 6.0.8",
+            "fixed_version": "6.5.2",
+            "description": "重要なセキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2023-39999",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 4.3,
+            "affected_versions": "< 6.3.2, < 6.2.3, < 6.1.4, < 6.0.6, < 5.9.8, < 5.8.8, < 5.7.10, < 5.6.12, < 5.5.13, < 5.4.14, < 5.3.16, < 5.2.19, < 5.1.17, < 5.0.20, < 4.9.24, < 4.8.23, < 4.7.27, < 4.6.27, < 4.5.30, < 4.4.31, < 4.3.32, < 4.2.36, < 4.1.39",
+            "fixed_version": "6.3.2",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2023-38000",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 5.4,
+            "affected_versions": "< 6.3.2, < 6.2.3, < 6.1.4, < 6.0.6, < 5.9.8",
+            "fixed_version": "6.3.2",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2023-5692",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 5.3,
+            "affected_versions": "< 6.5",
+            "fixed_version": "6.5",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2023-5561",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 5.3,
+            "affected_versions": "< 6.3.2, < 6.2.3, < 6.1.4, < 6.0.6, < 5.9.8, < 5.8.8, < 5.7.10, < 5.6.12, < 5.5.13, < 5.4.14, < 5.3.16, < 5.2.19, < 5.1.17, < 5.0.20, < 4.9.24, < 4.8.23, < 4.7.27",
+            "fixed_version": "6.3.2",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2023-2745",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 6.2.1, < 6.1.2, < 6.0.4, < 5.9.6, < 5.8.7, < 5.7.9, < 5.6.11, < 5.5.12, < 5.4.13, < 5.3.15, < 5.2.18, < 5.1.16, < 5.0.19, < 4.9.23, < 4.8.22, < 4.7.26, < 4.6.26, < 4.5.29, < 4.4.30, < 4.3.31, < 4.2.35, < 4.1.38",
+            "fixed_version": "6.2.1",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2021-44223",
+            "title": "WordPress 緊急脆弱性",
+            "cvss_score": 9.8,
+            "affected_versions": "< 5.8",
+            "fixed_version": "5.8",
+            "description": "緊急の脆弱性"
+        },
+        {
+            "id": "CVE-2020-28039",
+            "title": "WordPress 緊急脆弱性",
+            "cvss_score": 9.1,
+            "affected_versions": "< 5.5.2, < 5.4.3, < 5.3.5, < 5.2.8, < 5.1.7, < 5.0.11, < 4.9.16, < 4.8.15, < 4.7.19, < 4.6.20, < 4.5.23, < 4.4.24, < 4.3.25, < 4.2.29, < 4.1.32, < 4.0.32, < 3.9.33, < 3.8.35, < 3.7.35",
+            "fixed_version": "5.5.2",
+            "description": "緊急の脆弱性"
+        },
+        {
+            "id": "CVE-2020-28037",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 7.8,
+            "affected_versions": "< 5.5.2",
+            "fixed_version": "5.5.2",
+            "description": "重要なセキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2020-28036",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 5.5.2",
+            "fixed_version": "5.5.2",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2020-28035",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 7.5,
+            "affected_versions": "< 5.5.2",
+            "fixed_version": "5.5.2",
+            "description": "重要なセキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2020-28032",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 5.5.2",
+            "fixed_version": "5.5.2",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2019-20041",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 7.5,
+            "affected_versions": "< 5.3.1",
+            "fixed_version": "5.3.1",
+            "description": "重要なセキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2019-17670",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 5.2.4",
+            "fixed_version": "5.2.4",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2019-17669",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 4.3,
+            "affected_versions": "< 5.2.4",
+            "fixed_version": "5.2.4",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2018-20148",
+            "title": "WordPress セキュリティ脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 5.0.1",
+            "fixed_version": "5.0.1",
+            "description": "セキュリティ脆弱性"
+        },
+        {
+            "id": "CVE-2017-16510",
+            "title": "WordPress XSS脆弱性",
+            "cvss_score": 6.1,
+            "affected_versions": "< 4.9",
+            "fixed_version": "4.9",
+            "description": "XSS脆弱性"
+        },
+        {
+            "id": "CVE-2017-14723",
+            "title": "WordPress SQLインジェクション脆弱性",
+            "cvss_score": 9.8,
+            "affected_versions": "< 4.8.2",
+            "fixed_version": "4.8.2",
+            "description": "SQLインジェクション脆弱性"
+        },
+        {
+            "id": "CVE-2017-5611",
+            "title": "WordPress 緊急脆弱性",
+            "cvss_score": 9.8,
+            "affected_versions": "< 4.7.2",
+            "fixed_version": "4.7.2",
+            "description": "緊急の脆弱性"
+        },
+    ],
+    "wp-slimstat": [
+        {
+            "id": "CVE-2024-9548",
+            "title": "WP-Slimstat ストアドXSS脆弱性 (resource パラメータ)",
+            "cvss_score": 7.2,
+            "affected_versions": "< 5.2.7",
+            "fixed_version": "5.2.7",
+            "description": "resourceパラメータを使ったログ記録機能におけるストアドXSS。認証なし攻撃も可能"
+        },
+        {
+            "id": "CVE-2023-4598",
+            "title": "WP-Slimstat SQLインジェクション脆弱性 (shortcode)",
+            "cvss_score": 8.8,
+            "affected_versions": "< 5.1.0",
+            "fixed_version": "5.1.0",
+            "description": "shortcodeによるSQLインジェクション。認証済み（投稿者以上）ユーザーによる不正SQL実行が可能"
+        },
+        {
+            "id": "CVE-2023-4597",
+            "title": "WP-Slimstat ストアドXSS脆弱性 (shortcode)",
+            "cvss_score": 6.4,
+            "affected_versions": "< 5.1.0",
+            "fixed_version": "5.1.0",
+            "description": "shortcodeを通したストアドXSS。コンテンツに悪意あるスクリプトが混入され任意のスクリプト実行が可能"
+        },
+    ],
 }
 
 
@@ -153,13 +383,13 @@ def parse_version(version_str: str) -> Tuple[int, ...]:
         return (0,)
 
 
-def check_jquery_vuln(software_name: str, version: str) -> List[Dict[str, Any]]:
+def check_builtin_vuln(software_name: str, version: str) -> List[Dict[str, Any]]:
     """
-    jQuery/jQuery UIの脆弱性を決め打ちでチェック
+    jQuery/jQuery UI/WordPress/WP-Slimstatの脆弱性を決め打ちでチェック
     戻り値: 該当する脆弱性のリスト、またはNone（対象外の場合）
     """
     name_lower = software_name.lower().strip()
-    
+
     # 対象のソフトウェアか判定
     vuln_key = None
     if name_lower in ["jquery", "jquery-core", "jquery.js"]:
@@ -168,31 +398,62 @@ def check_jquery_vuln(software_name: str, version: str) -> List[Dict[str, Any]]:
         vuln_key = "jquery-ui"
     elif name_lower in ["jquery-migrate", "jquery.migrate"]:
         vuln_key = "jquery-migrate"
-    
+    elif name_lower in ["wordpress", "wp", "wordpress-core"]:
+        vuln_key = "wordpress"
+    elif name_lower in ["wp-slimstat", "slimstat", "slimstat-analytics"]:
+        vuln_key = "wp-slimstat"
+
     if vuln_key is None:
         return None  # 対象外
-    
+
     vulns = JQUERY_VULNS.get(vuln_key, [])
     if not vulns:
         return None
-    
+
     # バージョンをパース
     user_version = parse_version(version)
-    
+
     affected = []
     for vuln in vulns:
         fixed_ver_str = vuln.get("fixed_version", "")
-        
+        affected_ver_str = vuln.get("affected_versions", "")
+
         # 全バージョン対象
-        if vuln.get("affected_versions") == "*":
+        if affected_ver_str == "*":
             affected.append(vuln)
             continue
-        
-        if fixed_ver_str and fixed_ver_str != "-":
+
+        # バージョン範囲チェック（例: "6.4 - 6.4.1"）
+        if " - " in affected_ver_str:
+            range_parts = affected_ver_str.split(" - ")
+            if len(range_parts) == 2:
+                min_ver = parse_version(range_parts[0].strip())
+                max_ver = parse_version(range_parts[1].strip())
+                if min_ver <= user_version <= max_ver:
+                    affected.append(vuln)
+                continue
+
+        # 複数の修正バージョン形式をチェック（例: "< 6.8.3, < 6.7.4"）
+        if "," in affected_ver_str:
+            # 複数の条件がある場合、いずれかに該当すれば脆弱
+            for condition in affected_ver_str.split(","):
+                condition = condition.strip()
+                if condition.startswith("< "):
+                    check_ver = parse_version(condition[2:].strip())
+                    if user_version < check_ver:
+                        affected.append(vuln)
+                        break
+        elif affected_ver_str.startswith("< "):
+            # 単一の条件チェック
+            check_ver = parse_version(affected_ver_str[2:].strip())
+            if user_version < check_ver:
+                affected.append(vuln)
+        elif fixed_ver_str and fixed_ver_str != "-":
+            # 修正バージョンより古い場合
             fixed_version = parse_version(fixed_ver_str)
             if user_version < fixed_version:
                 affected.append(vuln)
-    
+
     return affected
 
 # CVSSスコアに基づくリスクレベル
@@ -520,16 +781,16 @@ def is_software_match(software_name: str, vuln_title: str) -> bool:
 
 def check_vulnerabilities(software_name: str, version: str, client: MyJVNClient) -> List[Dict[str, Any]]:
     """ソフトウェアの脆弱性をチェック"""
-    
+
     # バージョンが不明な場合はスキップ
     if not version or version in ["不明", "検出", "unknown", "-"]:
         return []
-    
-    # jQuery/jQuery UIの場合は決め打ちデータでチェック
-    jquery_result = check_jquery_vuln(software_name, version)
-    if jquery_result is not None:
-        print(f"  jQueryチェック: {software_name} v{version}", file=sys.stderr)
-        return jquery_result
+
+    # jQuery/jQuery UI/WordPress/WP-Slimstatの場合は決め打ちデータでチェック（APIを使用しない）
+    builtin_result = check_builtin_vuln(software_name, version)
+    if builtin_result is not None:
+        print(f"  決め打ちチェック: {software_name} v{version}", file=sys.stderr)
+        return builtin_result
     
     # 検索用に名前を正規化
     search_name = normalize_software_name(software_name)

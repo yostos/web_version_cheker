@@ -52,7 +52,7 @@ CSV（サイト名、URL、ソフトウェア名、バージョン名）
 ### 機能
 - Excelのソフトウェアリストを読み込み
 - MyJVN API（JVN iPedia）で脆弱性を検索
-- jQuery/jQuery UIは決め打ちデータベースで高速判定
+- jQuery/jQuery UI/WordPressは決め打ちデータベースで高速判定（APIを使用しない）
 - 結果をExcelに追記（脆弱性ID、リスクレベル、詳細）
 
 ### 使用方法
@@ -90,9 +90,9 @@ python vuln_checker.py <入力Excel> [-o 出力Excel] [-k]
 
 ---
 
-## jQuery/jQuery UI 決め打ち脆弱性データベース
+## jQuery/jQuery UI/WordPress/WP-Slimstat 決め打ち脆弱性データベース
 
-MyJVN APIの接続問題を回避するため、jQuery関連は内蔵データベースで判定。
+MyJVN APIの接続問題を回避するため、jQuery/WordPress/WP-Slimstat関連は内蔵データベースで判定（APIを使用しない）。
 
 ### jQuery
 | CVE | 修正バージョン | 深刻度 | 概要 |
@@ -110,8 +110,26 @@ MyJVN APIの接続問題を回避するため、jQuery関連は内蔵データ�
 | CVE-2021-41183 | 1.13.0 | 6.5 | Datepicker *TextオプションXSS |
 | CVE-2021-41182 | 1.13.0 | 6.5 | Datepicker altFieldオプションXSS |
 
+### WordPress（主要な脆弱性のみ掲載）
+| CVE | 修正バージョン | 深刻度 | 概要 |
+|-----|--------------|--------|------|
+| CVE-2025-58674 | 6.8.3 | 6.4 | XSS脆弱性 |
+| CVE-2025-58246 | 6.8.3 | 4.3 | セキュリティ脆弱性 |
+| CVE-2024-31211 | 6.4.2 | 9.8 | 緊急脆弱性 |
+| CVE-2024-31111 | 6.5.5 | 6.4 | XSS脆弱性 |
+| CVE-2024-6307 | 6.5.5 | 6.4 | XSS脆弱性 |
+| CVE-2024-4439 | 6.5.2 | 7.2 | セキュリティ脆弱性 |
+| CVE-2023-2745 | 6.2.1 | 6.1 | XSS脆弱性 |
+| CVE-2021-44223 | 5.8 | 9.8 | 緊急脆弱性 |
+| CVE-2020-28039 | 5.5.2 | 9.1 | 緊急脆弱性 |
+| CVE-2017-14723 | 4.8.2 | 9.8 | SQLインジェクション |
+| CVE-2017-5611 | 4.7.2 | 9.8 | 緊急脆弱性 |
+
+※ WordPress は2023年以降の脆弱性は警告以上、2022年以前は緊急のみを掲載
+
 参考: https://tane-creative.co.jp/column/6133/ (jQuery)
 参考: https://tane-creative.co.jp/column/8427/ (jQuery UI)
+参考: https://tane-creative.co.jp/column/6335/ (WordPress)
 
 ---
 
@@ -138,7 +156,7 @@ MyJVN APIの接続問題を回避するため、jQuery関連は内蔵データ�
 
 1. MyJVN APIへの接続で`SSL: UNEXPECTED_EOF_WHILE_READING`エラーが発生することがある
    - 対策: `-k`オプションを使用、またはリトライで対応
-   - jQuery関連は内蔵データベースで判定するため影響なし
+   - jQuery/WordPress関連は内蔵データベースで判定するため影響なし
 
 2. 一部のソフトウェアは名前が一般的すぎて誤検出の可能性あり
    - 対策: `is_software_match()`関数でタイトル照合
@@ -158,7 +176,12 @@ MyJVN APIの接続問題を回避するため、jQuery関連は内蔵データ�
 
 ## 変更履歴
 
-### 2024-XX-XX（最新）
+### 2025-11-26（最新）
+- **WordPress決め打ち脆弱性データベースを追加**（APIを使用せず高速判定）
+- 主要なWordPress脆弱性25件を内蔵データベース化
+- バージョン範囲判定の改善（複数条件、範囲指定に対応）
+
+### 2024-XX-XX
 - バージョン不明時は判定をスキップするよう変更
 - 誤検出防止のためソフトウェア名照合を追加
 - jQuery/jQuery UIの決め打ち脆弱性データベースを追加
